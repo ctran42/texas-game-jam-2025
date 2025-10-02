@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bm2gwoceo7wcv"]
+
+[ext_resource type="PackedScene" uid="uid://bia7c45mgy00m" path="res://Assets/Scenes/Templates/area_template.tscn" id="1_higay"]
+[ext_resource type="Texture2D" uid="uid://dgvt1gi110hmu" path="res://Assets/Sprites/Backgrounds/crosswalk_bg.png" id="2_higay"]
+
+[node name="Area4" instance=ExtResource("1_higay")]
+
+[node name="Sprite2D" parent="." index="2"]
+texture = ExtResource("2_higay")

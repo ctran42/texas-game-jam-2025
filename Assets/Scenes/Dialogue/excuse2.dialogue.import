@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c8pmauelipoox"
+path="res://.godot/imported/excuse2.dialogue-05ea8a1a92cb50c3b0017cc930ea2a8b.tres"
+
+[deps]
+
+source_file="res://Assets/Scenes/Dialogue/excuse2.dialogue"
+dest_files=["res://.godot/imported/excuse2.dialogue-05ea8a1a92cb50c3b0017cc930ea2a8b.tres"]
+
+[params]
+
+defaults=true

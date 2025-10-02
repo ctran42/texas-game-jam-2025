@@ -1,0 +1,116 @@
+[gd_scene load_steps=16 format=3 uid="uid://b8lvjyulip1n6"]
+
+[ext_resource type="Script" uid="uid://dseypg3r5ryws" path="res://Assets/Scripts/player_controller.gd" id="1_7dd06"]
+[ext_resource type="Texture2D" uid="uid://fwcj2uaeu27a" path="res://Assets/Sprites/Florence/florence_standing.png" id="2_7dd06"]
+[ext_resource type="Script" uid="uid://lcplk6tvxrbv" path="res://Assets/Scripts/player_animator.gd" id="2_c3tg1"]
+[ext_resource type="Resource" uid="uid://6fc62dwj5oml" path="res://Assets/Scenes/Inventory/playerinv.tres" id="2_jp3cw"]
+[ext_resource type="Texture2D" uid="uid://dbyoe3rumj6xh" path="res://Assets/Sprites/Florence/florence_walking_1.png" id="3_23lac"]
+[ext_resource type="Texture2D" uid="uid://b0inu83oikd5u" path="res://Assets/Sprites/Florence/florence_walking_2.png" id="4_w3t24"]
+[ext_resource type="Texture2D" uid="uid://cceiu1euppc4b" path="res://Assets/Sprites/Florence/florence_walking_4.png" id="5_c3tg1"]
+[ext_resource type="Texture2D" uid="uid://btnpubjbfpmhu" path="res://Assets/Sprites/Florence/florence_walking_3.png" id="5_w3t24"]
+[ext_resource type="PackedScene" uid="uid://t1mhnt4e56e5" path="res://Assets/Scenes/InteractionComponents/interacting_component.tscn" id="8_lerqx"]
+[ext_resource type="Texture2D" uid="uid://bdxb6qfgxulxh" path="res://Assets/Sprites/Florence/florence_walking_5.png" id="9_ecf78"]
+
+[sub_resource type="Animation" id="Animation_jp3cw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_7dd06")]
+}
+
+[sub_resource type="Animation" id="Animation_c3tg1"]
+resource_name = "idle"
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("9_ecf78")]
+}
+
+[sub_resource type="Animation" id="Animation_lerqx"]
+resource_name = "walking"
+length = 1.25
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlayerAnimator/Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_23lac"), ExtResource("4_w3t24"), ExtResource("5_w3t24"), ExtResource("5_c3tg1"), ExtResource("9_ecf78")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ecf78"]
+_data = {
+&"RESET": SubResource("Animation_jp3cw"),
+&"idle": SubResource("Animation_c3tg1"),
+&"walking": SubResource("Animation_lerqx")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dd06"]
+radius = 11.0
+height = 58.0
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("left_spawn", "right_spawn")]
+position = Vector2(-202, 4)
+script = ExtResource("1_7dd06")
+left_spawn = NodePath("LeftSpawn")
+right_spawn = NodePath("RightSpawn")
+inventory = ExtResource("2_jp3cw")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+limit_left = -216
+limit_top = -173
+limit_right = 168
+limit_bottom = 43
+
+[node name="PlayerAnimator" type="Node2D" parent="." node_paths=PackedStringArray("player_controller", "animation_player", "sprite")]
+script = ExtResource("2_c3tg1")
+player_controller = NodePath("..")
+animation_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerAnimator"]
+position = Vector2(0.99999976, -33)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_7dd06")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerAnimator"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_ecf78")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -32)
+shape = SubResource("CapsuleShape2D_7dd06")
+
+[node name="RightSpawn" type="Marker2D" parent="."]
+position = Vector2(0, 2)
+
+[node name="LeftSpawn" type="Marker2D" parent="."]
+position = Vector2(363, 2)
+
+[node name="InteractingComponent" parent="." instance=ExtResource("8_lerqx")]
+position = Vector2(-2, -52)

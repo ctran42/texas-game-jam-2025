@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://clw5fe1fnu8fk"
+path="res://.godot/imported/ball1.dialogue-9a3ffc8a146eef36e0e03f146fabe541.tres"
+
+[deps]
+
+source_file="res://Assets/Scenes/Dialogue/ball1.dialogue"
+dest_files=["res://.godot/imported/ball1.dialogue-9a3ffc8a146eef36e0e03f146fabe541.tres"]
+
+[params]
+
+defaults=true

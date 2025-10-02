@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://nsfk2mk6yai5"]
+
+[ext_resource type="Script" uid="uid://baplku2api7ox" path="res://Assets/Scripts/area_prev.gd" id="1_en6tl"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_31fvb"]
+
+[node name="AreaPrev" type="Area2D"]
+collision_layer = 65536
+script = ExtResource("1_en6tl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(152, 82)
+shape = SubResource("WorldBoundaryShape2D_31fvb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

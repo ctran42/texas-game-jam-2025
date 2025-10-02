@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://bia7c45mgy00m"]
+
+[ext_resource type="PackedScene" uid="uid://b8lvjyulip1n6" path="res://Assets/Scenes/player.tscn" id="2_3uyhe"]
+[ext_resource type="Texture2D" uid="uid://g4q8e7d6vt21" path="res://Assets/Sprites/bg_draft.png" id="2_8wi1m"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3uyhe"]
+distance = -21.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8wi1m"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ql8qi"]
+
+[node name="Area1" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("2_3uyhe")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="Floor" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(0, -20)
+shape = SubResource("WorldBoundaryShape2D_3uyhe")
+
+[node name="Left Border" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-226, -59)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_8wi1m")
+
+[node name="Right Border" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(169, -45)
+rotation = 4.712389
+shape = SubResource("WorldBoundaryShape2D_ql8qi")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer"]
+z_index = -4096
+position = Vector2(-24, -65)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_8wi1m")

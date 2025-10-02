@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://colmoxietri6b"]
+
+[ext_resource type="PackedScene" uid="uid://cm4psq733ldqv" path="res://Assets/Scenes/Templates/npc_template.tscn" id="1_5ht72"]
+[ext_resource type="Script" uid="uid://c5jijgu1jfr11" path="res://Assets/Scripts/npc_cat.gd" id="2_m2sgq"]
+
+[node name="NPC" instance=ExtResource("1_5ht72")]
+script = ExtResource("2_m2sgq")
+
+[node name="Sprite2D" parent="." index="0"]
+position = Vector2(208, -33.000015)
+scale = Vector2(0.05, 0.05)
+
+[node name="Interactable" parent="." index="1"]
+interact_name = ""
+
+[node name="CollisionShape2D" parent="Interactable" index="0"]
+position = Vector2(112, 352)

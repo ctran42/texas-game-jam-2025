@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2xudd83m7qvx"]
+
+[ext_resource type="Script" uid="uid://g2tvlcrdimdi" path="res://Assets/Scripts/menu.gd" id="1_trrmg"]
+[ext_resource type="Texture2D" uid="uid://chvt04qrnasc1" path="res://Assets/Sprites/Backgrounds/start_screen.png" id="2_sph7x"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_trrmg")
+metadata/_edit_horizontal_guides_ = [-121.0, 651.0]
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 150.0
+offset_right = -701.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Play"
+
+[node name="Quit" type="Button" parent="CenterContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -4096
+position = Vector2(576, 320)
+scale = Vector2(0.30249208, 0.29999998)
+texture = ExtResource("2_sph7x")
+
+[connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

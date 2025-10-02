@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3 uid="uid://bcavhhjivjrv3"]
+
+[ext_resource type="PackedScene" uid="uid://bia7c45mgy00m" path="res://Assets/Scenes/Templates/area_template.tscn" id="1_si01f"]
+[ext_resource type="PackedScene" uid="uid://colmoxietri6b" path="res://Assets/Scenes/NPCs/npc_cat.tscn" id="2_suwsi"]
+[ext_resource type="Texture2D" uid="uid://bejq88uhex8x1" path="res://Assets/Sprites/NPCs/cat.png" id="4_l236t"]
+[ext_resource type="PackedScene" uid="uid://m56qi7teflli" path="res://Assets/Scenes/InteractionComponents/interactable.tscn" id="5_5rtpb"]
+[ext_resource type="PackedScene" uid="uid://cm4psq733ldqv" path="res://Assets/Scenes/Templates/npc_template.tscn" id="6_nb4yu"]
+[ext_resource type="Script" uid="uid://c3vnml03lv2e3" path="res://Assets/Scripts/npc_ball.gd" id="7_prm1h"]
+[ext_resource type="Resource" uid="uid://dujljdqttloln" path="res://Assets/Scenes/Inventory/stick.tres" id="8_x44xb"]
+[ext_resource type="Resource" uid="uid://crqrgtxxk1vno" path="res://Assets/Scenes/Inventory/ball.tres" id="9_3rm1m"]
+[ext_resource type="Texture2D" uid="uid://c2c1ekcdpsqoc" path="res://Assets/Sprites/NPCs/ball.png" id="10_66qte"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_msn23"]
+radius = 12.5
+height = 79.0
+
+[node name="Area1" instance=ExtResource("1_si01f")]
+
+[node name="Player" parent="." index="0"]
+position = Vector2(-212, -5)
+
+[node name="AreaNext" parent="." index="4"]
+position = Vector2(118, 84)
+
+[node name="CatNPC" parent="." index="6" node_paths=PackedStringArray("player") instance=ExtResource("2_suwsi")]
+z_index = -1
+position = Vector2(-592, 2)
+scale = Vector2(2, 2)
+ball = ExtResource("9_3rm1m")
+player = NodePath("../Player")
+
+[node name="Sprite2D" type="Sprite2D" parent="CatNPC" index="0"]
+position = Vector2(208.00002, -33.500004)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("4_l236t")
+
+[node name="Interactable" parent="CatNPC" index="1" instance=ExtResource("5_5rtpb")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CatNPC/Interactable" index="0"]
+position = Vector2(260.5, -18)
+shape = SubResource("CapsuleShape2D_msn23")
+
+[node name="Ball" parent="." index="7" node_paths=PackedStringArray("player") instance=ExtResource("6_nb4yu")]
+position = Vector2(27, 81)
+scale = Vector2(2, 2)
+script = ExtResource("7_prm1h")
+stick = ExtResource("8_x44xb")
+ball = ExtResource("9_3rm1m")
+player = NodePath("../Player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball" index="0"]
+position = Vector2(-128, -8.5)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_66qte")
+
+[node name="Interactable" parent="Ball" index="1" instance=ExtResource("5_5rtpb")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball/Interactable" index="0"]
+position = Vector2(-28, -74.5)
+shape = SubResource("CapsuleShape2D_msn23")

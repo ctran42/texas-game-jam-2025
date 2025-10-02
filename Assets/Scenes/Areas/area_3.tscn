@@ -1,0 +1,51 @@
+[gd_scene load_steps=11 format=3 uid="uid://ur7nsaqkaiwn"]
+
+[ext_resource type="PackedScene" uid="uid://bia7c45mgy00m" path="res://Assets/Scenes/Templates/area_template.tscn" id="1_q4ekm"]
+[ext_resource type="Texture2D" uid="uid://bmxlo61wgyuu4" path="res://Assets/Sprites/Backgrounds/bench_bg.png" id="2_q4ekm"]
+[ext_resource type="PackedScene" uid="uid://cm4psq733ldqv" path="res://Assets/Scenes/Templates/npc_template.tscn" id="3_y10e4"]
+[ext_resource type="PackedScene" uid="uid://m56qi7teflli" path="res://Assets/Scenes/InteractionComponents/interactable.tscn" id="5_i7w0t"]
+[ext_resource type="Resource" uid="uid://dujljdqttloln" path="res://Assets/Scenes/Inventory/stick.tres" id="5_ug6l6"]
+[ext_resource type="PackedScene" uid="uid://colmoxietri6b" path="res://Assets/Scenes/NPCs/npc_cat.tscn" id="6_cxcjk"]
+[ext_resource type="Texture2D" uid="uid://bnhx8p5bmxvxw" path="res://Assets/Sprites/NPCs/rudy.png" id="6_ug6l6"]
+[ext_resource type="Script" uid="uid://v5kh60mq283r" path="res://Assets/Scripts/npc_rudy.gd" id="7_i7w0t"]
+[ext_resource type="Texture2D" uid="uid://giat3enjsnuj" path="res://Assets/Sprites/NPCs/stick.png" id="9_xt6n6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8prkv"]
+radius = 12.5
+height = 79.0
+
+[node name="Area3" instance=ExtResource("1_q4ekm")]
+
+[node name="Sprite2D" parent="." index="2"]
+texture = ExtResource("2_q4ekm")
+
+[node name="RudyNPC" parent="." index="6" node_paths=PackedStringArray("player") instance=ExtResource("6_cxcjk")]
+z_index = -1
+position = Vector2(-487, 8)
+scale = Vector2(2, 2)
+script = ExtResource("7_i7w0t")
+item = ExtResource("5_ug6l6")
+player = NodePath("../Player")
+sprite_path = NodePath("../Stick/Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="RudyNPC" index="0"]
+position = Vector2(240, -34.5)
+scale = Vector2(0.025, 0.025)
+texture = ExtResource("6_ug6l6")
+
+[node name="Interactable" parent="RudyNPC" index="1" instance=ExtResource("5_i7w0t")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RudyNPC/Interactable" index="0"]
+position = Vector2(260.5, -18)
+shape = SubResource("CapsuleShape2D_8prkv")
+
+[node name="Stick" parent="." index="7" instance=ExtResource("3_y10e4")]
+z_index = -10
+position = Vector2(-56, 86)
+scale = Vector2(2, 2)
+script = null
+
+[node name="Sprite2D" type="Sprite2D" parent="Stick" index="0"]
+position = Vector2(13.000001, -81)
+scale = Vector2(0.035, 0.035)
+texture = ExtResource("9_xt6n6")

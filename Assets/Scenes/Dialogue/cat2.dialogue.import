@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dqwclxkbpv1i3"
+path="res://.godot/imported/cat2.dialogue-4d3590963579b2a4f4e17386e39e6d25.tres"
+
+[deps]
+
+source_file="res://Assets/Scenes/Dialogue/cat2.dialogue"
+dest_files=["res://.godot/imported/cat2.dialogue-4d3590963579b2a4f4e17386e39e6d25.tres"]
+
+[params]
+
+defaults=true

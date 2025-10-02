@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bhesx7v53bpff"
+path="res://.godot/imported/rudy2.dialogue-0467253b943e735b2e2d5cced95a504b.tres"
+
+[deps]
+
+source_file="res://Assets/Scenes/Dialogue/rudy2.dialogue"
+dest_files=["res://.godot/imported/rudy2.dialogue-0467253b943e735b2e2d5cced95a504b.tres"]
+
+[params]
+
+defaults=true

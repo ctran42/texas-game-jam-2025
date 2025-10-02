@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bn8vke6ng2pu8"]
+
+[ext_resource type="PackedScene" uid="uid://bia7c45mgy00m" path="res://Assets/Scenes/Templates/area_template.tscn" id="1_3uyhe"]
+[ext_resource type="Texture2D" uid="uid://dbhotyu7ljcxk" path="res://Assets/Sprites/Backgrounds/house_2_bg.png" id="2_3uyhe"]
+
+[node name="Area2" instance=ExtResource("1_3uyhe")]
+
+[node name="Sprite2D" parent="." index="2"]
+texture = ExtResource("2_3uyhe")
